@@ -1,0 +1,22 @@
+{
+  "name": "bannerlord-banner-editor",
+  "version": "2.0.0",
+  "description": "Bannerlord Banner Editor - Create and customize banners for Mount & Blade II: Bannerlord",
+  "main": "main-simple.js",
+  "scripts": {
+    "start": "electron .",
+    "install-electron": "npm install electron@latest --save-dev"
+  },
+  "keywords": [
+    "bannerlord",
+    "banner",
+    "editor",
+    "mount-and-blade",
+    "gaming"
+  ],
+  "author": "Bannerlord Banner Editor",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^28.0.0"
+  }
+} 

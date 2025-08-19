@@ -1,0 +1,65 @@
+{
+  "name": "bannerlord-banner-editor",
+  "version": "2.0.0",
+  "description": "Bannerlord Banner Editor - Create and customize banners for Mount & Blade II: Bannerlord",
+  "main": "main-server.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder",
+    "dist": "electron-builder --publish=never",
+    "pack": "electron-builder --dir"
+  },
+  "keywords": [
+    "bannerlord",
+    "banner",
+    "editor",
+    "mount-and-blade",
+    "gaming"
+  ],
+  "author": "Bannerlord Banner Editor",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^28.0.0",
+    "electron-builder": "^24.6.4"
+  },
+  "build": {
+    "appId": "com.bannerlord.editor",
+    "productName": "Bannerlord Banner Editor",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main-server.js",
+      "static/**/*",
+      "*.html",
+      "*.css",
+      "*.js",
+      "*.json",
+      "*.ico",
+      "*.png",
+      "!node_modules/**/*",
+      "!dist/**/*",
+      "!.git/**/*",
+      "!package-build.json",
+      "!build.bat",
+      "!dev.bat",
+      "!simple-start.bat",
+      "!server-start.bat"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Bannerlord Banner Editor"
+    }
+  }
+} 

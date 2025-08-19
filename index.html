@@ -1,0 +1,111 @@
+<!doctype html>
+<html>
+<head><title>bannerlord banner thing</title>
+    <link href="https://fonts.googleapis.com/css?family=Roboto|Ubuntu%20Mono" rel="stylesheet">
+    <script src="iconify.min.js"></script>
+    <script type="module" src="appac9b.js"></script>
+    <link href="appac9b.css" rel="stylesheet">
+</head>
+<body>
+<div id="icon-picker" class="icon-picker">
+    <div class="container"></div>
+</div>
+<div id="back-picker" class="icon-picker">
+    <div class="container"></div>
+</div>
+<div id="fg-picker" class="color-picker">
+    <div class="container"></div>
+</div>
+<div id="bg-picker" class="color-picker">
+    <div class="container"></div>
+</div>
+<h1>Bannerlord Banner Editor</h1>
+<div class="editor-container">
+    <div class="layers-container">
+        <div class="layers">
+            <ul class="background-holder">
+                <li><span class="icon placeholder"></span></li>
+            </ul>
+            <button title="clone selection" class="clone-button" disabled="disabled"><span class="iconify" data-icon="fa-solid:clone"
+                                                                                           data-inline="false"></span></button>
+            <button title="add sigil" class="add-button"><span class="iconify" data-icon="fa-solid:plus-square" data-inline="false"></span></button>
+            <ul class="icon-list">
+                <li><span class="icon placeholder"></span>
+                    <div class="remove placeholder"></div>
+                </li>
+            </ul>
+        </div>
+        <div class="layercount">
+            <div class="count">0</div>
+            layers
+        </div>
+        <div class="howto"><p>multiselect</p>
+            <p><span title="shift" class="iconify" data-icon="vaadin:shift" data-inline="false"></span>+<span title="click" class="iconify"
+                                                                                                              data-icon="mdi:cursor-default-click"
+                                                                                                              data-inline="false"></span></p>
+            <p><span title="control" class="iconify" data-icon="vaadin:ctrl" data-inline="false"></span>+<span title="click" class="iconify"
+                                                                                                               data-icon="mdi:cursor-default-click"
+                                                                                                               data-inline="false"></span></p></div>
+    </div>
+    <div class="controls-container">
+        <div class="controls">
+            <div class="icon-button empty"></div>
+            <div id="primary-color" class="color-button" style="background-color: beige"></div>
+            <div id="stroke-color" class="color-button" style="background-color: rebeccapurple"></div>
+            <div class="control">
+                <button id="icon-mirror-flip-h"><span class="iconify" data-icon="dashicons:image-flip-horizontal" data-inline="false"></span><span>flip horizontally</span>
+                </button>
+            </div>
+            <div class="control">
+                <button id="icon-mirror-flip-v"><span class="iconify" data-icon="dashicons:image-flip-vertical" data-inline="false"></span><span>flip vertically</span>
+                </button>
+            </div>
+            <hr>
+            <div class="control"><label for="icon-stroke">stroke</label><input type="checkbox" class="coord" id="icon-stroke"></div>
+            <div class="control"><label for="icon-mirror">mirror</label><input type="checkbox" class="coord" id="icon-mirror"></div>
+            <hr>
+            <div class="control"><label for="icon-x">X</label><input pattern type="number" class="coord" id="icon-x"></div>
+            <div class="control"><label for="icon-y">Y</label><input type="number" class="coord" id="icon-y"></div>
+            <div class="control"><label for="icon-w">W</label><input type="number" class="coord" id="icon-w"></div>
+            <div class="control"><label for="icon-h">H</label><input type="number" class="coord" id="icon-h"></div>
+            <div class="control"><label for="icon-angle">&deg;</label><input type="number" class="coord" id="icon-angle"></div>
+            <hr>
+            <div class="undo-redo">
+                <button title="Undo (Ctrl+Z)" id="undo"><span class="iconify" data-icon="dashicons:undo" data-inline="false"></span></button>
+                <button title="Redo (Ctrl+Y)" id="redo"><span class="iconify" data-icon="dashicons:redo" data-inline="false"></span></button>
+            </div>
+        </div>
+    </div>
+    <div class="banner-container">
+        <div id="banner-output">
+            <div id="banner">
+                <div class="render" tabindex="-1"></div>
+            </div>
+            <div class="output">
+                <button title="copy to clipboard" id="copy-code"><span class="iconify" data-icon="emojione:clipboard" data-inline="false"></span>Copy code</button>
+                <input id="code">
+                <button title="download" id="download-image"><span class="iconify" data-icon="fa-solid:download" data-inline="false"></span></button>
+            </div>
+        </div>
+        <div class="howto"><h2>How to use</h2>
+            <p class="important">You will need the mod <a href="https://www.nexusmods.com/mountandblade2bannerlord/mods/2637">Banner Color
+                Persistence</a> by quakunk which will allow you to paste your banner and ensure your banner looks correct when loading a game.</p>
+            <p>Make your banner. Copy it using the button above. Press Ctrl+V in the Banner Editor</p>
+            <p>You can change your banner by pressing B on the campaign map, or by clicking the banner in the top left of the Clan screen.</p>
+            <h2>Notes</h2>
+            <ul>
+                <li class="important"><em>If you're not in a faction</em> colors for your clothing and stuff like that are taken from the primary
+                    colour (top colour) of the background, and the primary colour (top colour) of the last icon in the list.
+                </li>
+                <li>The center point is 0, 0</li>
+                <li>All objects are positioned/rotated relative to their centers</li>
+                <li>The default size of the background is 1536x1536</li>
+                <li>The dotted square is an area of about 600x740 which provides a reasonable viewport for stuff in game (some uses are wider, like
+                    the banner flag in the banner editor, some are quite narrow like on some shields. The banner icon in battle is of diameter 600)
+                </li>
+            </ul>
+        </div>
+    </div>
+</div>
+</body>
+</html>

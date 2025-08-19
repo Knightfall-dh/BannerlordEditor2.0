@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Image Test - Bannerlord Banner Editor</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .test-image { margin: 10px; border: 1px solid #ccc; padding: 10px; }
+        .success { color: green; }
+        .error { color: red; }
+    </style>
+</head>
+<body>
+    <h1>Bannerlord Banner Editor - Image Test</h1>
+    
+    <h2>Testing Static Image Loading</h2>
+    
+    <div class="test-image">
+        <h3>Test 1: Direct static path</h3>
+        <img src="/static/img/1.webp" alt="Test 1" onload="this.parentElement.innerHTML += '<p class=success>✓ Loaded successfully</p>'" onerror="this.parentElement.innerHTML += '<p class=error>✗ Failed to load</p>'">
+    </div>
+    
+    <div class="test-image">
+        <h3>Test 2: Background image</h3>
+        <img src="/static/t/96/1.webp" alt="Test 2" onload="this.parentElement.innerHTML += '<p class=success>✓ Loaded successfully</p>'" onerror="this.parentElement.innerHTML += '<p class=error>✗ Failed to load</p>'">
+    </div>
+    
+    <div class="test-image">
+        <h3>Test 3: Background folder</h3>
+        <img src="/static/t/96/bg/banner_background_test_a.0.webp" alt="Test 3" onload="this.parentElement.innerHTML += '<p class=success>✓ Loaded successfully</p>'" onerror="this.parentElement.innerHTML += '<p class=error>✗ Failed to load</p>'">
+    </div>
+    
+    <div class="test-image">
+        <h3>Test 4: Root level image</h3>
+        <img src="10236.png" alt="Test 4" onload="this.parentElement.innerHTML += '<p class=success>✓ Loaded successfully</p>'" onerror="this.parentElement.innerHTML += '<p class=error>✗ Failed to load</p>'">
+    </div>
+    
+    <h2>Instructions</h2>
+    <p>If you see green checkmarks (✓), the images are loading correctly.</p>
+    <p>If you see red X marks (✗), there's an issue with image loading.</p>
+    
+    <h2>Current URL</h2>
+    <p id="current-url"></p>
+    
+    <script>
+        document.getElementById('current-url').textContent = 'Current URL: ' + window.location.href;
+    </script>
+</body>
+</html> 
